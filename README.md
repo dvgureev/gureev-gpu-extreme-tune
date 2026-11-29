@@ -1,5 +1,7 @@
 # gureev-gpu-extreme-tune
 
+**v1.0.0** · 2026-11-29
+
 **Squeeze the most out of the hardware you already have — and hand that lever to others.**
 
 By [gureev.ai](https://gureev.ai) · Dmitry Gureev, author of *Digital Thinking: The Hidden Artifacts Method for Capturing Expert Work and Scaling It with AI* (English edition coming soon on Amazon). Russian editions: [*Цифровое мышление в бизнесе*](https://www.mann-ivanov-ferber.ru/catalog/product/cifrovoe-myslenie-v-biznese/) and the follow-up [*Цифровое знание в бизнесе*](https://www.mann-ivanov-ferber.ru/catalog/product/cifrovoe-znanie-v-biznese/) (Russian only).
