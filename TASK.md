@@ -1,6 +1,6 @@
 # TASK — speed up inference on this VM
 
-Ready-made agent brief. Clone the repository **onto the machine that hosts the inference engine**, and give the agent this file in full (or paste it into chat / a goal file).
+Ready-made agent brief. Clone the repository **onto the machine that hosts the inference engine**, then tell the agent: **Read TASK.md and follow it.** (Do not paste this whole file unless your tool cannot open workspace files.)
 
 The approaches catalogue was built on a **DeepSeek + Project Maya** (`maya-ds4`) series. On another engine or a dense model, transfer the lever **meaning** (table in `docs/APPROACHES.md`); do not copy flags blindly. Do not start the series without a working base model.
 

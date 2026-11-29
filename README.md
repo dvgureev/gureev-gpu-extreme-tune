@@ -73,37 +73,30 @@ Order:
    - Install and first start: `README.md` and `setup.py` in that repo
 2. **Download a model** in a pack format the engine reads (for DeepSeek — Maya-GGUF, e.g. [peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF](https://huggingface.co/peasantsmith/DeepSeek-V4.1-Flash-1017-Maya-GGUF)), and check one short-prompt reply.
 3. **Take a baseline**: one short generation and one long cold prompt; write the numbers down.
-4. **Only then clone this repository** onto the same VM and give the agent [`TASK.md`](TASK.md).
+4. **Only then clone this repository** onto the same VM (next section — one prompt to the agent).
 5. If you plan an engine patch (as in [`docs/PLAN-SLOT-CHAIN.md`](docs/PLAN-SLOT-CHAIN.md)), build a fork from sources — patches live in the Maya tree, not in this repo.
 
 The agent must record the engine version in the journal first: levers and defaults move between tags; you cannot compare series across tags blindly.
 
 ## How to use this
 
-1. **Clone the project** onto the VM that hosts the inference engine.
-2. **Start an agent** in this directory and give it [`TASK.md`](TASK.md) — a ready-made task, no prompt assembly. You can paste `TASK.md` into chat or into an agent goal file.
-3. **The agent runs the series**: probes hardware, measures baseline, sets a goal, runs experiments, returns a preset and rollback.
+Best shape: **do not paste a long prompt**. Clone the repo on the inference VM, open an agent in that directory, and tell it to read [`TASK.md`](TASK.md) and run it. `TASK.md` already contains the full brief (read docs → probe → baseline → HIR series → champion + rollback). If Maya is missing, the task tells the agent to propose install and wait for your consent.
 
-Short task form (full text in [`TASK.md`](TASK.md)):
-
-```text
-Your task is to maximize inference speed on this VM.
-
-1. Read AGENT.md, docs/METHODOLOGY.md, docs/APPROACHES.md, and docs/DONT.md.
-2. Capture full hardware info (scripts/probe-hardware.sh or equivalent).
-3. Find the engine and entrypoint (systemd unit / compose / binary). Do not guess.
-4. Measure baseline on the same benchmark you will use later.
-5. Set a goal: at least +50% over current baseline (decode tok/s after TTFT; record prefill too).
-6. Run experiments. Each one follows HIR in EXPERIMENTS.md.
-7. Use docs/APPROACHES.md and docs/DONT.md; another series' KEEP/REJECT is a guide.
-8. At the end: best preset, KEEP/REJECT table, rollback.
-
-Experiment log → EXPERIMENTS.md. Paths → APPROACHES.md; filter → DONT.md.
-
-Full task and what we need from you → TASK.md.
+```bash
+git clone https://github.com/dvgureev/gureev-gpu-extreme-tune.git
+cd gureev-gpu-extreme-tune
 ```
 
-The `+50%` goal is **pressure**, not a guarantee. On an already finely tuned stack the ceiling may be lower; the journal is still valuable: it shows where you hit the wall and why.
+Then **one** agent prompt (pick your tool):
+
+| tool | command / prompt |
+|---|---|
+| Cursor / chat agent | `Read TASK.md and follow it.` |
+| Claude Code | `claude "Read TASK.md and follow it."` |
+
+That is enough. The agent loads `TASK.md`, then `AGENT.md`, methodology, approaches, and DONT on its own. You do not need to assemble the task text by hand.
+
+The `+50%` goal inside `TASK.md` is **pressure**, not a guarantee. On an already finely tuned stack the ceiling may be lower; the journal is still valuable: it shows where you hit the wall and why.
 
 ---
 
