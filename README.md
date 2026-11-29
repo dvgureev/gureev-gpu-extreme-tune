@@ -87,14 +87,14 @@ git clone https://github.com/dvgureev/gureev-gpu-extreme-tune.git
 cd gureev-gpu-extreme-tune
 ```
 
-Then **one** agent prompt (pick your tool):
+Then **one** agent goal (prefer Goal / long-running goal mode, not a one-shot chat):
 
-| tool | command / prompt |
+| tool | how |
 |---|---|
-| Cursor / chat agent | `Read TASK.md and follow it.` |
+| Cursor | New **Goal** → `Read TASK.md and follow it.` |
 | Claude Code | `claude "Read TASK.md and follow it."` |
 
-That is enough. The agent loads `TASK.md`, then `AGENT.md`, methodology, approaches, and DONT on its own. You do not need to assemble the task text by hand.
+That is enough. In goal mode the agent keeps the series alive across steps. It loads `TASK.md`, then `AGENT.md`, methodology, approaches, and DONT on its own — you do not assemble the task text by hand.
 
 The `+50%` goal inside `TASK.md` is **pressure**, not a guarantee. On an already finely tuned stack the ceiling may be lower; the journal is still valuable: it shows where you hit the wall and why.
 
